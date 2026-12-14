@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#050505">
 <title>Development Report — Carriers: Built in Unity</title>
-<meta name="description" content="Day-by-day development report for Carriers, the Unity survival game from Kodecco Games. Day 1 to Day 72, about 1214 hours of work, updated daily.">
+<meta name="description" content="Day-by-day development report for Carriers, the Unity survival game from Kodecco Games. Day 1 to Day 88, about 1398 hours of work, updated daily.">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Carriers development report, Day 1 to Day 72">
+<meta property="og:title" content="Carriers development report, Day 1 to Day 88">
 <meta property="og:description" content="What was built, what broke and what was decided, every day since 18 September 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,14 +67,14 @@
   <div class="report-head">
     <div class="eyebrow">Carriers · Built in Unity</div>
     <h1 class="display">Development report</h1>
-    <div class="facts"><span class="chip live">Updated daily</span><span class="chip">Day 1 to Day 72</span><span class="chip">About 1214 hours</span><span class="chip">Since 18 Sep 2026</span></div>
+    <div class="facts"><span class="chip live">Updated daily</span><span class="chip">Day 1 to Day 88</span><span class="chip">About 1398 hours</span><span class="chip">Since 18 Sep 2026</span></div>
     <div class="toolbar"><button type="button" onclick="var a=document.querySelectorAll('.report h3');a[0].scrollIntoView({behavior:'smooth'})">Latest day ↓</button><button type="button" onclick="var a=document.querySelectorAll('.report h3');a[a.length-1].scrollIntoView({behavior:'smooth'})">Day 1 ↓</button></div>
   </div>
-<h1>Carriers: development report, Day 1 to Day 72</h1>
+<h1>Carriers: development report, Day 1 to Day 88</h1>
 <p><strong>Project:</strong> Carriers, a single-player open-world zombie survival game built in Unity 6 (6000.6.1f1, URP), set in the Carrier universe.
 <strong>Studio:</strong> Kodecco Games. One developer directs, tests and makes every decision; AI assistants write most of the code.
-<strong>Period:</strong> 18 September 2026 (Day 1) to 28 November 2026 (Day 72). All dates and times are Singapore time (SGT, UTC+8). Newest day first.
-<strong>Total hours:</strong> about 1214 hours so far. Each day counts a 4-hour base, the developer's minimum working day, plus the hours measured from file save times in the Unity project and, from Day 19, the running time of each AI thread. Days without measured hours show the 4-hour base.
+<strong>Period:</strong> 18 September 2026 (Day 1) to 14 December 2026 (Day 88). All dates and times are Singapore time (SGT, UTC+8). Newest day first.
+<strong>Total hours:</strong> about 1398 hours so far. Each day counts a 4-hour base, the developer's minimum working day, plus the hours measured from file save times in the Unity project and, from Day 19, the running time of each AI thread. Days without measured hours show the 4-hour base.
 <strong>Confidence:</strong> Days 1 to 13 (18 to 30 September) are reconstructed from file timestamps and the project's Devjournal notes; exact session lengths are unknown and the order of work within a day is approximate. Days 14 onward (1 October on) come from chat logs, project threads and the tracker and are confirmed. Note: the source day files were written with UTC dates, so an item done late in the evening SGT may be listed under the day before or after; these will be corrected as they are found.</p>
 <h2>How the game is built</h2>
 <p>Most of the code in Carriers is written by AI assistants under the developer's direction. The developer sets the goals, tests in Unity, approves or rejects the results and makes every design decision. The tools used, as recorded:</p>
@@ -86,7 +86,276 @@
 </ul>
 <p>Unity asset packs supply models, terrain generation, animals, animation and effects. Every pack is listed in the Credits at the end of this report.</p>
 <hr />
+<h2>Week 13</h2>
+<h3>Day 88 · Mon 14 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 14.8 h. Running total: 1398 h.</p>
+
+<div class="day-points">
+<ul>
+<li>Cold start: the wait before the first area can be played went from 107 seconds to 51.9 seconds, and entering Play went from 51 to 17.8 seconds.</li>
+<li>Fixed on the way: save work during the loading gate, the loot bag and drops (now loaded in slices), the build palette (now loaded only when needed), and several start-up scripts.</li>
+<li>The main remaining cause of long stalls was found: loading assets on the main thread while a hex is streaming in. The rule now is to wait until the hex load has finished.</li>
+<li>The remaining long frames during hex loads come from the Unity editor window itself, not the game.</li>
+<li>The start gate for the survival loop now waits only on nearby work, and the start load dropped to 27.6 seconds.</li>
+<li>More hex border rounds went in.</li>
+</ul>
+</div>
+<p>Day 88 is a partial day, up to the early afternoon. It went on how fast the game starts. Over several rounds, the wait before the first area is playable was roughly halved, and entering Play became about three times faster. The biggest lesson was that loading assets while a hex streams in causes long stalls, so those loads now wait their turn. What is left of the long frames comes from the editor and should not show in a real build. The hex border work also kept going.</p>
+<h3>Day 87 · Sun 13 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 10.2 h. Running total: 1383 h.</p>
+
+<div class="day-points">
+<ul>
+<li>New threads started on frame stutters over 33 ms, holes along hex borders, and the car fix list.</li>
+<li>Car fixes: getting off bikes and quads was cleaned up, and car door drag was worked on together with the grass trail.</li>
+<li>Hex borders: the gaps along hex edges were filled, and neighbouring hexes now stream in gradually.</li>
+<li>Performance: houses are split up for streaming, NPC looks use templates, and survivor NPCs set up faster.</li>
+<li>Indoors is easier to read: in narrow rooms the walls drop down, and window boards hide when they block the view.</li>
+<li>The climbing follow-ups were closed, including a foot lift on pipes and a catch that saves the player if they ever drop below the world.</li>
+<li>Survival loop: spears got their own item data.</li>
+</ul>
+</div>
+<p>Day 87 was a cleanup and speed day. The car fix list kept shrinking, and the hex borders stopped showing holes, with neighbouring hexes now loading in a steady trickle. Several performance rounds made house streaming and NPC setup cheaper. Indoors got easier to read from the top-down camera, since walls in narrow rooms now drop away and window boards no longer block the view. The last climbing polish items were finished and that work was closed. For part of the day the PC was not reachable, which slowed installs until it came back.</p>
+<h3>Day 86 · Sat 12 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 13.5 h. Running total: 1373 h.</p>
+
+<div class="day-points">
+<ul>
+<li>Garden at base: dig plots and grow root crops at a claimed base, with gardening animations on the player's rig.</li>
+<li>Cooking at the fire: kneel side-on and stir a pot on the campfire tripod.</li>
+<li>A survivor on the radio, on channel 12 after day 3, gives tips about supply crates, horde sizes and her story. Her 33 voice lines were made with ElevenLabs and given a radio filter.</li>
+<li>Her trades arrive as a parcel dropped on open ground, and the player kneels and reaches for it with hand IK.</li>
+<li>Fires now burn down over about 6 hours, take up to 9 extra wood, shrink as they burn, and can be relit with fuel.</li>
+<li>A river was carved through the first area, and grass is cleared from the water.</li>
+<li>Fishing at river spots, and cooking the catch beside the pot.</li>
+<li>Trees can be chopped down in Build 1.2.</li>
+<li>Resting mends wounds, and a tent gives cover.</li>
+<li>The river water ripples were calmed down.</li>
+</ul>
+</div>
+<p>Day 86 rounded out the survival loop with food and company. A garden at your base, cooking at the fire, a river with fishing and a fire that slowly burns down all give the day a rhythm. A survivor on the radio now talks to the player with fully voiced lines made in ElevenLabs, and her trades are dropped where the player can reach them. Chopping trees and resting in a tent joined the loop. The PC was off for a few hours overnight and picked up again afterwards.</p>
+<h3>Day 85 · Fri 11 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 28 h. Running total: 1360 h.</p>
+
+<div class="day-points">
+<ul>
+<li>The survival loop went from build 4 to about 120 in one day, each build tested in Play with a game-camera clip.</li>
+<li>House loot: 135 of 161 houses got loot boxes, and no house is left empty.</li>
+<li>Resting has a risk of an ambush. Going too long without sleep makes you pass out. Wounds can get infected, and medicine treats them.</li>
+<li>Door ambush: zombies burst through the window planks while you rest, and shooting resumes cleanly afterwards.</li>
+<li>Safe base: hold F to claim a house. Resting shut inside it is safe and heals. It shows as a pin on the map, and a bed can be placed there.</li>
+<li>Death sends you back to your base, waking up with your eyes shut. A base stash crate keeps its contents through death and can be moved with them inside.</li>
+<li>Trading over the radio was added.</li>
+<li>Horde night: every fifth night, waves of zombies walk in through the doors.</li>
+<li>Broken doors can be boarded up (hold E, three scrap, a hammering animation), and a door can be braced shut.</li>
+<li>A bear trap can take a zombie's leg off at the knee, leaving it to crawl.</li>
+<li>A can alarm on a cord rattles when a zombie walks into it, pulls nearby zombies towards it, and gives you a head start if you are asleep near it.</li>
+<li>A 10-second hitch the first time a survivor NPC appeared was removed by preparing the character builder during loading.</li>
+<li>Walls near the player now cut away indoors on streamed houses, so beds and doors behind walls can be seen.</li>
+</ul>
+</div>
+<p>Day 85 was the biggest single day for the survival game so far. With the developer letting the threads decide, the survival loop moved through more than a hundred small builds, each one played and filmed from the game camera before it counted. The result is a real loop: find a house, claim it, board it up, set traps and alarms, rest, and survive a horde every fifth night. Death sends you back to your base, and a stash there keeps what you have saved. Radio trading and infection add reasons to go back out. A long hitch when the first survivor NPC appeared was also fixed.</p>
+<h2>Week 12</h2>
+<h3>Day 84 · Thu 10 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 16.8 h. Running total: 1332 h.</p>
+
+<div class="day-points">
+<ul>
+<li>Climbing was signed off: 279 climbable spots on 87 houses, 203 reaching the roof, 76 ending in a hang under a roof too steep to stand on, and 0 failing.</li>
+<li>Six down pipes that stopped mid-wall were extended to the roof gutter. One that could not go further was removed.</li>
+<li>New focus: make the first area (Build 1.2) playable from end to end.</li>
+<li>New test rule: nothing passes on function alone. Every test needs a clip from the game's own camera, checked frame by frame for natural movement, clipping, hands on the right contact points, walk-ups that go round objects, and doors and lids opening the right way.</li>
+<li>Animation fixes: the pipe corner clip, the pipe-to-roof wall clip, arms vanishing while prying, and where the wheel sits when lifted overhead.</li>
+<li>A first round of car fixes from the self-test list went in.</li>
+<li>Zombies now spawn naturally out of sight, using the developer's brown, dirty zombies only. Nights bring about 1.75 times as many, and gunshots pull more in from off screen.</li>
+<li>A zombie that only heard you now walks over instead of sliding in place.</li>
+<li>The survival loop was started in Build 1.2, with day and night turned on and a campfire.</li>
+<li>The developer handed over day-to-day decisions: the threads decide for themselves and only ask for permissions.</li>
+</ul>
+</div>
+<p>Day 84 closed out climbing and opened the next phase. The full pass showed every climbable spot on every house either reaching the roof or stopping cleanly under a steep one, with no failures. The test bar went up too: a pass now needs a clip from the real game camera, checked frame by frame. With climbing done, the goal became a first area you can actually play through. Zombies started spawning naturally around the player, and the survival loop got its first pieces. From today the Claude threads make their own design calls and keep going without waiting for answers.</p>
+<h3>Day 83 · Wed 9 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 8.5 h. Running total: 1315 h.</p>
+
+<div class="day-points">
+<ul>
+<li>Climbing builds 73 to 74f went in, with a full route pass over every climbable house.</li>
+<li>A Claude reviewer measured climb smoothness frame by frame from recorded runs and sent back fixes for pops in the roof-edge stand-up and the ladder mount.</li>
+<li>The real cause of a sideways pop was found: an animation tuning step was undoing the body hold. After the fix, the roof-edge stand-up measured no pop in 10 of 10 runs.</li>
+<li>Grass showing through the floors of settlement houses was traced to 71 leaked copies of the yard grass, one added on each Play or compile. Removing them fixed the floors and lifted the Building Workshop from 8-32 to about 70 frames per second.</li>
+<li>The F9 world map tab passed its test.</li>
+<li>A layout preview placed 14 small towns, each centred in its own 1 km hexagon.</li>
+<li>A queue of 17 self-tests started; 11 ran, and loading a wheel onto the ute bed failed.</li>
+<li>A separate Claude reviewer (Fable) looked over all work in flight and wrote down what was still open.</li>
+</ul>
+</div>
+<p>Day 83 was the day work picked up again, and climbing got its final push. Every climbable house was run in Play from the ground to the roof and back, and the smoothness of each move was measured rather than eyeballed. That found a hidden cause of a sideways pop, which was fixed. A long-standing bug with grass poking through house floors turned out to be leaked copies of the yard grass, and clearing them also made the Workshop scene much faster. The world map passed its test, and a first layout put the small towns into hexagons. A second Claude model reviewed the day's work, which kept the sign-off honest.</p>
+<div class="photos">
+<figure><a href="media/2026-12-09/blog/settlement-floor-no-grass.jpg" target="_blank" rel="noopener"><img src="media/2026-12-09/blog/settlement-floor-no-grass.jpg" alt="inside a settlement house after the fix: no grass coming up through the floor." loading="lazy"></a><figcaption>inside a settlement house after the fix: no grass coming up through the floor.</figcaption></figure>
+</div>
+
+<h3>Day 82 · Tue 8 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> at least 4 h (measured hours not yet recorded). Running total: 1306 h.</p>
+
+<div class="day-points">
+<ul>
+<li>No new builds or Unity work this day.</li>
+<li>Climbing stood at build 72, waiting for its full pass and review.</li>
+</ul>
+</div>
+<p>Day 82 was another quiet day with no Unity work. Nothing was installed or tested. The plan for the next day was set: finish climbing with a full house-by-house pass and an outside review. Other open items, such as grass showing through floors and the test queue, were also lined up. Work resumed on 9 December.</p>
+<h3>Day 81 · Mon 7 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> at least 4 h (measured hours not yet recorded). Running total: 1302 h.</p>
+
+<div class="day-points">
+<ul>
+<li>No new builds or Unity work this day.</li>
+<li>The PC stayed on, with the Unity project open, ready for the work to resume.</li>
+</ul>
+</div>
+<p>Day 81 was a rest day for the project. No new builds went in, and nothing was tested in Play. The PC was kept running with Unity open so the threads could pick up where they left off. Climbing stood at build 72, with most houses already passing. Work picked up again two days later.</p>
+<h3>Day 80 · Sun 6 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 6.3 h. Running total: 1298 h.</p>
+
+<div class="day-points">
+<ul>
+<li>Climbing builds 67 to 72 went in overnight.</li>
+<li>The U23 warehouse and the H05 house were rechecked after roof fixes.</li>
+<li>Invisible roof planes that blocked routes were switched off on the U23 warehouse and six other buildings. Each change was a single setting, with backups kept.</li>
+<li>No other Unity work happened this day.</li>
+</ul>
+</div>
+<p>Day 80 was short. The last climbing builds of the week went in overnight, with reruns on the warehouse and H05. Invisible roof planes on seven buildings were found to block routes and were switched off. After that the climbing work paused at build 72, which was a good stable point. The rest of the day had no Unity work. The full climbing pass picked up again on 9 December.</p>
+<h3>Day 79 · Sat 5 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 10.2 h. Running total: 1292 h.</p>
+
+<div class="day-points">
+<ul>
+<li>Climbing builds 48 to 66 went in.</li>
+<li>Hand over hand from a pipe onto a ledge band and back, a leap round a corner, pipe to gutter to roof, and the ladder tops were all polished.</li>
+<li>A dedicated thread ran climb routes house by house in Play after each build and sent the results back for fixes.</li>
+<li>Builds were installed in small steps, each followed by a rerun of the houses it touched.</li>
+<li>Two highlight clips of the climbing were recorded from Play.</li>
+</ul>
+</div>
+<p>Day 79 kept going on climbing. Each build was installed and then run by a separate testing thread across a list of houses, and anything that failed went straight back for a fix. The new moves today were hand-over-hand transitions between a pipe and a ledge band, a leap around a building corner, and cleaner ladder tops. Two highlight clips were recorded in Play to show the routes. The work was steady rather than flashy, but the number of houses with clean routes kept going up.</p>
+<div class="photos">
+<figure class="clip"><video src="media/2026-12-05/blog/climb-pipe-ledge-corner.mp4" controls muted playsinline preload="metadata" aria-label="climbing highlights from Play: hand over hand between a pipe and a ledge band, a corner leap, pipe to gutter to roof, and a ladder top."></video><figcaption>climbing highlights from Play: hand over hand between a pipe and a ledge band, a corner leap, pipe to gutter to roof, and a ladder top.</figcaption></figure>
+</div>
+
+<h3>Day 78 · Fri 4 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 15 h. Running total: 1282 h.</p>
+
+<div class="day-points">
+<ul>
+<li>Focus changed to climbing only: every house must be climbable, with one universal climb system and pipe transitions first.</li>
+<li>The climb system went through about 50 builds in one day. Ladders now end on the parapet ledge, pipes lead to the gutter and then the roof, and the gutter hang is braced.</li>
+<li>At the top of a ladder or pipe the player stays on the ledge in a crouched balance pose, can balance-walk left and right, and steps down onto the roof only when they choose.</li>
+<li>Roofs steeper than about 32 degrees refuse the pull-up. A roof scramble for steep roofs was designed and parked until the developer records motion capture for it.</li>
+<li>The H06 style of pipes now wraps every H house, with 40 stepped corners on hidden spots.</li>
+<li>Overgrowth went onto 89 buildings and corner ivy onto 160 stacked corners. Interiors are dark, with a small sight disc around the player.</li>
+<li>Interior look: grey only outside, colour inside, no spotlight circle, a fainter glow, and black wall tops that match the darkness.</li>
+<li>The apartment (R) roofs were raised and given roof ivy, doors and stair rails. All 16 settlement (S) buildings now behave like the H houses, with swinging doors.</li>
+<li>Grass was cleared out of house rooms.</li>
+</ul>
+</div>
+<p>Day 78 put everything into climbing. The goal is simple to say: every house in the game can be climbed, using one system rather than a patchwork. Claude worked through dozens of small builds in a day, each one installed and tested in Play on real houses. Ladders and pipes now end with the player crouched on the roof edge instead of popping straight up, and very steep roofs are left for a proper scramble animation later. At the same time the houses themselves got their pipes, ivy, doors and darker interiors finished, so there was something real to climb.</p>
 <h2>Week 11</h2>
+<h3>Day 77 · Thu 3 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 21.7 h. Running total: 1267 h.</p>
+
+<div class="day-points">
+<ul>
+<li>Overnight, farming grew to a second and third version (cooking, spoilage, scarecrows and fences against threats, reclaimable greenhouses), then the developer parked farming to focus on the world.</li>
+<li>The world was split into hexagon tiles. Work started on carrying zombies, cars and saves across hex borders, and on a road network that links itself from hex to hex (planned, then paused).</li>
+<li>A tool to dress empty plains hexes with scatter, cover and grass was built, with zombie spots filled by the existing spawner.</li>
+<li>An F9 world map tab with teleport was started.</li>
+<li>The H06 style of down pipes started going onto every house, and overgrowth and corner ivy onto every building.</li>
+<li>The first new hex scenes looked clearly worse than the Building Workshop scene, so that approach was stopped.</li>
+<li>New core rule: never start from scratch. Copy the Building Workshop for look and houses, the Build 1.1 car roads, and the approved grass, and compare side by side before showing anything.</li>
+<li>A plain hexagon copied straight from the Building Workshop became the base, and a sun leak in it was fixed.</li>
+<li>Decision: the starting area is the Build 1.1 island split into hexes, and its six bottom-middle hexes are the first playable area (Build 1.2).</li>
+</ul>
+</div>
+<p>Day 77 turned to the world, and it was a hard day. The plan was to build the map out of hexagon tiles, and a lot of tooling went in for filling hexes, carrying things across borders and linking roads. The first hex scenes did not hold up next to the Building Workshop's look, so they were stopped instead of patched. Out of that came a firm rule: reuse what already works and check it side by side before showing it. A plain hexagon copied from the Workshop became the new base, and the first playable area was chosen as six hexes of the existing Build 1.1 island. Farming was parked overnight so the effort could go to the world.</p>
+<h3>Day 76 · Wed 2 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 16 h. Running total: 1245 h.</p>
+
+<div class="day-points">
+<ul>
+<li>Car damage: bodies crumple and crease, bumpers hang and then fall off, engines crush with the front, and wrecks smoke.</li>
+<li>Car systems: fuel, engine damage, engine noise that lures zombies, breakable lights, a sleeper-cab trailer, and raider and survivor AI cars.</li>
+<li>Only the Cars V2 set is offered now; the older vehicles are retired. The player can no longer shove cars by walking into them.</li>
+<li>A battery grinder and a metal hacksaw cut car panels into Metal Scraps.</li>
+<li>Car controls: point at a part and tap E for the obvious action, or hold E for a wheel of choices. The developer passed this one.</li>
+<li>Boot and bonnet open and close with the developer's own clip, and there are new clips for siphoning fuel, unscrewing a wheel and reaching into the engine bay.</li>
+<li>Zombie behaviour: a suspicious zombie ("?") walks towards the noise, a zombie that spots you runs, and when it loses sight it runs on past your last position, then screams and draws nearby zombies. The scream is the developer's Blender animation.</li>
+<li>A zombie hit now damages the limb it lands on, and the player walks differently with each injured limb.</li>
+<li>Farming was planned and the first version built: potato, carrot, cabbage and onion in raised beds, with digging, planting, watering, harvesting, cooking, spoilage and threats. A buildable greenhouse followed.</li>
+<li>Trees can now be felled with physics.</li>
+<li>Inventory polish: smoother drag and drop, tooltips with hints, and an eased weight bar. Gamepad menu navigation was built, then put on hold to keep the game PC-first.</li>
+<li>The developer stopped testing by hand for now. Each thread now tests its own work in Play and sends a short gameplay video.</li>
+<li>Old videos and installed packages were cleared out of the shared project files.</li>
+</ul>
+</div>
+<p>Day 76 was one of the busiest days so far, with many Claude threads running side by side. The new cars got proper damage, fuel, lights and AI drivers, and metal can now be cut off them for scrap. Zombies gained a clearer chase: they walk when unsure, run when they see you, overshoot when they lose you, and then scream to call others. Getting hit now hurts a specific limb, and the walk changes to match. Farming went from a plan to a working first version with crops, cooking and a greenhouse. Testing changed too: each thread now checks its own work in Play and sends a video, instead of waiting on the developer.</p>
+<h3>Day 75 · Tue 1 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 7 h. Running total: 1229 h.</p>
+
+<div class="day-points">
+<ul>
+<li>The engine bay pass in Blender continued across the car set: sealed wheel tubs, flush bay walls, level decks, darker bay parts and a shared parts kit.</li>
+<li>A new set of 29 "Cars V2" was baked from the Blender file. A scale bug that made cars float and flip was fixed along the way.</li>
+<li>The developer bought Realistic Car Controller Pro, and it was imported without changing any project-wide settings.</li>
+<li>A bridge keeps all of our own car layers (doors, boot, bonnet, engine bay parts, crowbar, sledge, ramming and the F9 spawn) on top of the new driving.</li>
+<li>The ambulance was built first as a test, then all 29 Cars V2 were rebuilt on the new driving with 0 failures.</li>
+<li>Self-test in Play: get in at any door, drive, steer, brake, reverse, crash into a wall at 64 km/h with a dent, and get out.</li>
+<li>Top speeds were capped to suit the top-down camera: about 130 km/h for road cars, 160 for racers, 120 off-road and 100 for buses and heavy trucks.</li>
+<li>A toggle in F9 VEHICLES switches between the new driving and the old one as a fallback.</li>
+</ul>
+</div>
+<p>Day 75 replaced the car driving. Up to now the cars used our own basic controller, and today they moved to Realistic Car Controller Pro for better handling, damage and feel. The ambulance went first, a scale problem that hid the "Get in" prompt was found and fixed, and Claude then drove it itself in Play to check it. By the evening all 29 cars of the new Cars V2 set were rebuilt on it, with speeds capped for our camera. Our own systems for doors, salvage and smashing stayed on top, and the old driving is kept as a fallback. The engine bay work in Blender also carried on through the day.</p>
+<h3>Day 74 · Mon 30 Nov</h3>
+<p class="hours"><strong>Total hours:</strong> at least 4 h (measured hours not yet recorded). Running total: 1222 h.</p>
+
+<div class="day-points">
+<ul>
+<li>F9 VEHICLES now splits cars into two groups: modular cars with working doors first, then solid cars.</li>
+<li>A ground-smash clip for the sledgehammer went in, made from the developer's Blender animation, so loose parts on the ground can be smashed too.</li>
+<li>Rule set: the crowbar takes a part off whole, and the sledgehammer turns it into scrap. A part never jumps straight into the hands: it rocks, pops off onto the ground, and is then picked up.</li>
+<li>While prying, the whole body now locks onto the spot, both hands stay on the bar, and the feet stay planted.</li>
+<li>The car door pickup was refined in Blender: a lift from a crouch, then a shoulder lift.</li>
+<li>The developer started bringing every car up to one modular standard in Blender: named parts, a hinged bonnet or tilting cab, and a full engine set.</li>
+<li>Engine bays were packed so they no longer look like a small engine in an empty tub. The red GTE got wheel tubs, strut towers, a brace, a bigger engine with belts and pulleys, a battery, fuse box and wiring, at about 1,500 polygons.</li>
+<li>All Blender work files were gathered into one shared folder.</li>
+</ul>
+</div>
+<p>Day 74 was a quieter follow-up to the car day. The salvage rules got firmer: a crowbar gives you an intact part, a sledgehammer gives you scrap, and the character now locks properly onto the spot while prying. The developer's own sledgehammer animation went into the game for smashing parts on the ground. Most of the time went into Blender, where the developer and Claude started bringing all the cars to one modular standard. The engine bays were the hard part, since the first attempts looked fake, and the red GTE became the first densely packed bay.</p>
+<h3>Day 73 · Sun 29 Nov</h3>
+<p class="hours"><strong>Total hours:</strong> at least 4 h (measured hours not yet recorded). Running total: 1218 h.</p>
+
+<div class="day-points">
+<ul>
+<li>New F9 VEHICLES tab. Ramming works in tiers: under 7 km/h nothing, then a shove, then a knockdown, and over 40 km/h a kill with a ragdoll fling.</li>
+<li>Every Apocalypse and Wasteland car can be spawned: 29 serviceable cars you can drive and 43 loot wrecks with searchable boots and gloveboxes.</li>
+<li>Car Builder: put a car together from Street Racer and Pro Racer bodies, parts and paints, including a rusty paint set, then spawn it drivable.</li>
+<li>Hinged doors, seats, boot and bonnet on the Street Racer cars. The Apocalypse cars had their welded-in doors cut free in Blender so they swing too.</li>
+<li>Getting in and out now uses Mixamo clips: walk to the handle, pull the door, sit, hold a real steering wheel, mirrored for the passenger side.</li>
+<li>Salvage: inspect a car, pry parts off with a crowbar, carry them in both hands at a slow walk, put them down gently, and drop them when hit. Doors are "Too heavy" to carry far.</li>
+<li>Sledgehammer smash on wrecks: pieces pop off, the noise draws zombies, and heavy parts break into scrap. Parts can be loaded into a sedan boot, a ute bed or a truck.</li>
+<li>New Wooden and Metal Scraps loot. Planks now drop scrap, and the Camp Kit recipe uses it.</li>
+<li>Eating and drinking now stow the weapon and show the food or drink in the right hand.</li>
+<li>Grass is cleared from car cabins, and tyres leave a trail in the grass that slowly recovers. One zombie can no longer flip a car.</li>
+<li>A Full Review board went onto the test tracker page: 20 game areas and 162 checks, 53 already marked good from past tests.</li>
+<li>A code count found 1,267 of our own scripts (about 294,000 lines). Unused scripts were retired, not deleted.</li>
+<li>The Street Racer car try-out passed as "good for a first draft", which set the car plan for December.</li>
+</ul>
+</div>
+<p>Day 73 was the big car day. Cars went from a lab test to something you can spawn, drive, ram zombies with and strip for parts. The developer's own Mixamo clips now drive getting in and out, and a crowbar and a sledgehammer give two ways to take a car apart, one for clean parts and one for scrap. A Car Builder lets new cars be put together from modular Synty parts and paints. Alongside the cars, food and drink now show in the hand, and a new review board lists every area of the game with how much of it is done. Claude threads did most of the building and self-tested in Play, while the developer tested and gave feedback.</p>
+<div class="photos">
+<figure><a href="media/2026-11-29/blog/car-door-getting-out.jpg" target="_blank" rel="noopener"><img src="media/2026-11-29/blog/car-door-getting-out.jpg" alt="Street Racer sedan with its driver door swung open on the hinge as the player steps out." loading="lazy"></a><figcaption>Street Racer sedan with its driver door swung open on the hinge as the player steps out.</figcaption></figure>
+</div>
+
 <h3>Day 72 · Sat 28 Nov (partial day)</h3>
 <p class="hours"><strong>Total hours:</strong> about 10.3 h. Running total: 1214 h.</p>
 
@@ -1405,8 +1674,8 @@
 </div>
 <p>Day 1 was the start of the Unity project. A single world scene was created and the first scripts went in. They covered a bow, an isometric character and camera, and a stealth setup. Animators for going prone, sliding and climbing were added, along with a training dummy, a damage system and zombie spawn data. Nothing was playable yet, but fighting, an angled camera and hiding, the three ideas that define the game, were all there from the first day.</p>
 <hr />
-<h2>Status at Day 72</h2>
-<p><strong>Total hours to date:</strong> about 1214. Percent estimates were dropped at this update; the table now gives the state of each area only.</p>
+<h2>Status at Day 88</h2>
+<p><strong>Total hours to date:</strong> about 1398. Percent estimates were dropped at this update; the table now gives the state of each area only.</p>
 <table>
 <thead>
 <tr>
@@ -1499,7 +1768,7 @@
 <p><strong>AI assistants</strong>
 - Claude (Anthropic), ChatGPT (OpenAI), Gemini (Google, item icons) and Antigravity, as described at the top of this report.</p>
 <p>The building models called "Opus buildings" in this report are the studio's own Blender exports, not a store pack.</p>
-  <p class="updated">Page built 28 November 2026. Source: the studio's daily development log.</p>
+  <p class="updated">Page built 14 December 2026. Source: the studio's daily development log.</p>
 </main>
 <footer class="site-footer">
   <div class="inner">
