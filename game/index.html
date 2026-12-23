@@ -54,11 +54,12 @@
   .feature a.deep:hover{text-decoration:underline;text-underline-offset:4px;}
   @media(max-width:860px){.feature,.feature:nth-child(even){grid-template-columns:1fr;} .feature:nth-child(even) .shot{order:0;}}
 
-  /* ---------- mosaic ---------- */
-  .mosaic{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;margin-top:40px;}
-  .mosaic .shot:first-child{grid-row:1/3;aspect-ratio:auto;height:100%;}
-  .mosaic .wide{grid-column:1/3;aspect-ratio:32/9;}
-  @media(max-width:760px){.mosaic{grid-template-columns:1fr;grid-template-rows:none;} .mosaic .shot:first-child{grid-row:auto;aspect-ratio:16/9;} .mosaic .wide{grid-column:auto;}}
+  /* ---------- mosaic: every picture at its own 16:9, no band crops ---------- */
+  .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:40px;}
+  .mosaic .shot{aspect-ratio:16/9;}
+  .mosaic .shot:first-child{grid-column:1/3;}
+  .mosaic .shot figcaption{padding:18px 16px 10px;background:linear-gradient(transparent,rgba(0,0,0,.55));}
+  @media(max-width:760px){.mosaic{grid-template-columns:1fr;} .mosaic .shot:first-child{grid-column:auto;}}
 
   /* ---------- status board ---------- */
   .board{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);margin-top:44px;}
@@ -267,8 +268,8 @@
       <figure class="shot" data-file="03-hero-flooded-city"><img src="../images/game/03-hero-flooded-city.webp" alt="The waterlogged capital" loading="lazy" onerror="shotMissing(this)"><figcaption>The waterlogged capital</figcaption></figure>
       <figure class="shot" data-file="16-world-forest"><img src="../images/game/16-world-forest.webp" alt="Spruce forest with light shafts" loading="lazy" onerror="shotMissing(this)"><figcaption>The snowy north</figcaption></figure>
       <figure class="shot" data-file="17-world-night"><img src="../images/game/17-world-night.webp" alt="The island at night" loading="lazy" onerror="shotMissing(this)"><figcaption>After dark</figcaption></figure>
-      <figure class="shot wide" data-file="18-wildlife"><img src="../images/game/18-wildlife.webp" alt="The player on a dirt track through a farm herd, cows grazing on both sides" loading="lazy" onerror="shotMissing(this)"><figcaption>Not everything here wants to eat you</figcaption></figure>
-      <figure class="shot wide" data-file="22-apartments"><img src="../images/game/22-apartments.webp" alt="The player at the back fence of a boarded-up apartment block at dusk" loading="lazy" onerror="shotMissing(this)"><figcaption>Behind the apartment blocks</figcaption></figure>
+      <figure class="shot" data-file="18-wildlife"><img src="../images/game/18-wildlife.webp" alt="The player on a dirt track through a farm herd, cows grazing on both sides" loading="lazy" onerror="shotMissing(this)"><figcaption>Not everything here wants to eat you</figcaption></figure>
+      <figure class="shot" data-file="22-apartments"><img src="../images/game/22-apartments.webp" alt="The player at the back fence of a boarded-up apartment block at dusk" loading="lazy" onerror="shotMissing(this)"><figcaption>Behind the apartment blocks</figcaption></figure>
     </div>
   </div>
 </section>
