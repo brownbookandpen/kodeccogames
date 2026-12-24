@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#050505">
 <title>Development Report — Carriers: Built in Unity</title>
-<meta name="description" content="Day-by-day development report for Carriers, the Unity survival game from Kodecco Games. Day 1 to Day 88, about 1398 hours of work, updated daily.">
+<meta name="description" content="Day-by-day development report for Carriers, the Unity survival game from Kodecco Games. Day 1 to Day 97, about 1494 hours of work, updated daily.">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Carriers development report, Day 1 to Day 88">
+<meta property="og:title" content="Carriers development report, Day 1 to Day 97">
 <meta property="og:description" content="What was built, what broke and what was decided, every day since 18 September 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,14 +67,14 @@
   <div class="report-head">
     <div class="eyebrow">Carriers · Built in Unity</div>
     <h1 class="display">Development report</h1>
-    <div class="facts"><span class="chip live">Updated daily</span><span class="chip">Day 1 to Day 88</span><span class="chip">About 1398 hours</span><span class="chip">Since 18 Sep 2026</span></div>
+    <div class="facts"><span class="chip live">Updated daily</span><span class="chip">Day 1 to Day 97</span><span class="chip">About 1494 hours</span><span class="chip">Since 18 Sep 2026</span></div>
     <div class="toolbar"><button type="button" onclick="var a=document.querySelectorAll('.report h3');a[0].scrollIntoView({behavior:'smooth'})">Latest day ↓</button><button type="button" onclick="var a=document.querySelectorAll('.report h3');a[a.length-1].scrollIntoView({behavior:'smooth'})">Day 1 ↓</button></div>
   </div>
-<h1>Carriers: development report, Day 1 to Day 88</h1>
+<h1>Carriers: development report, Day 1 to Day 97</h1>
 <p><strong>Project:</strong> Carriers, a single-player open-world zombie survival game built in Unity 6 (6000.6.1f1, URP), set in the Carrier universe.
 <strong>Studio:</strong> Kodecco Games. One developer directs, tests and makes every decision; AI assistants write most of the code.
-<strong>Period:</strong> 18 September 2026 (Day 1) to 14 December 2026 (Day 88). All dates and times are Singapore time (SGT, UTC+8). Newest day first.
-<strong>Total hours:</strong> about 1398 hours so far. Each day counts a 4-hour base, the developer's minimum working day, plus the hours measured from file save times in the Unity project and, from Day 19, the running time of each AI thread. Days without measured hours show the 4-hour base.
+<strong>Period:</strong> 18 September 2026 (Day 1) to 23 December 2026 (Day 97). All dates and times are Singapore time (SGT, UTC+8). Newest day first.
+<strong>Total hours:</strong> about 1494 hours so far. Each day counts a 4-hour base, the developer's minimum working day, plus the hours measured from file save times in the Unity project and, from Day 19, the running time of each AI thread. Days without measured hours show the 4-hour base.
 <strong>Confidence:</strong> Days 1 to 13 (18 to 30 September) are reconstructed from file timestamps and the project's Devjournal notes; exact session lengths are unknown and the order of work within a day is approximate. Days 14 onward (1 October on) come from chat logs, project threads and the tracker and are confirmed. Note: the source day files were written with UTC dates, so an item done late in the evening SGT may be listed under the day before or after; these will be corrected as they are found.</p>
 <h2>How the game is built</h2>
 <p>Most of the code in Carriers is written by AI assistants under the developer's direction. The developer sets the goals, tests in Unity, approves or rejects the results and makes every design decision. The tools used, as recorded:</p>
@@ -86,21 +86,134 @@
 </ul>
 <p>Unity asset packs supply models, terrain generation, animals, animation and effects. Every pack is listed in the Credits at the end of this report.</p>
 <hr />
+<h2>Week 14</h2>
+<h3>Day 97 · Wed 23 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 14.7 h. Running total: 1494 h.</p>
+
+<div class="day-points">
+<ul>
+<li>All lanes started in the early morning and every feature set was installed by mid-morning: Developer Mode, the in-game House Builder, the Story Maker, the zombie maker, roads and trees for New Worlds, and item icons.</li>
+<li>The first two joined builds of the game were made. After that the developer asked to stop building and test inside Unity first.</li>
+<li>Developer Mode passed its Unity tests: an Alpha World draft, publishing a version, rolling back, and play-testing in place.</li>
+<li>The in-game House Builder passed its first test in a New World: placing a house, settlement bases, furnishing and reloading. Two bugs found (furniture not saved, ground poking through the floor) were fixed the same day.</li>
+<li>H11 to H20 were turned into kit pieces with nothing missing. A check stopped the next batch at S05 when a fault showed up.</li>
+<li>Unity crashed twice. A guard now restarts Unity after a crash.</li>
+<li>Fixes for loading screens, Continue and the start of Chapter 1 went in and passed.</li>
+</ul>
+</div>
+<p>Day 97 was the busiest day of the week. All the new features were installed in one morning, and the first two builds with every tool joined together came out. The developer then asked to test everything in Unity before making another build, so the rest of the day went on tests and fixes. Developer Mode and the in-game House Builder both passed, after a couple of save and ground bugs were fixed. More houses became kit pieces, until a check caught a problem at S05 and stopped the batch. Unity crashed twice, so a guard was added that restarts it.</p>
+<h3>Day 96 · Tue 22 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 4.7 h. Running total: 1479 h.</p>
+
+<div class="day-points">
+<ul>
+<li>A deadline was set: one working, self-contained build by the end of December, with the Story Maker and a working build as the top priorities.</li>
+<li>The order is features first and long Unity jobs last.</li>
+<li>The work was split into lanes: a Developer Mode with its own slot for the Alpha World, building and furnishing houses inside the game, a Story Maker inside the game, and later a zombie maker.</li>
+<li>Only the residential block redos and imports ran in Unity, so the day shows few hours.</li>
+</ul>
+</div>
+<p>Day 96 was a planning day. The developer asked for one working build by the end of December that holds all the creation tools. The work was split into lanes: a Developer Mode for the Alpha World, building houses in the game, a Story Maker and later new zombies. Features come first, and the long Unity jobs, such as turning the other 76 houses into kit pieces, come last. Unity only ran the residential block work, so little shows in the hours for this day.</p>
+<h3>Day 95 · Mon 21 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 10.8 h. Running total: 1474 h.</p>
+
+<div class="day-points">
+<ul>
+<li>The goal for the v1.0 build was set: it should be self-sustaining, with the world builder, house placing and house dressing all working inside the game itself, without opening Unity.</li>
+<li>The v1.0 build got a code name, "Alpha Builder". Its job is to let the developer build "Alpha 1", the world the story will take place in.</li>
+<li>A New World generator was designed: a seed makes an island of hexes with flat land, five towns with fixed layouts, a capital of seven hexes, HEX-0 as the fixed start and a sea around it, with a preview and a reroll button. First seed previews were drawn.</li>
+<li>House imports went on, with the residential blocks being redone after review.</li>
+</ul>
+</div>
+<p>Day 95 changed what v1.0 is for. Instead of a Unity project with tools on the side, the build itself should hold everything needed to make the world. That build was named Alpha Builder, and its first job is to make Alpha 1, the world the story will use later. A New World generator was designed for it, which turns a seed into an island of hexes with fixed towns and the starting beach. The first previews show three different seeds. House imports into Unity continued in the background.</p>
+<h3>Day 94 · Sun 20 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 8.7 h. Running total: 1463 h.</p>
+
+<div class="day-points">
+<ul>
+<li>Imported and checked against their Blender sheets: H01 to H20, S01 to S04, S11, S18 and R11.</li>
+<li>Fixes found by those checks: the wall colour on U01, a stray roof tank on S03, white patches on the roofs of H15 and H19, and ivy that did not match on S04 and S18.</li>
+</ul>
+</div>
+<p>Day 94 was a steady import day. The full row of family houses came into Unity, along with the first settlement houses and one residential block. Each was set beside its Blender sheet, and the differences were listed and fixed one by one. Most were small: a wrong wall colour, a tank left on a roof, pale patches on two roofs and ivy that did not match. It was slow work, but it means the in-game houses now look like the ones that passed review.</p>
+<h3>Day 93 · Sat 19 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 13.8 h. Running total: 1455 h.</p>
+
+<div class="day-points">
+<ul>
+<li>All 86 houses passed the 9.0 mark.</li>
+<li>A 15-day plan was set, aiming at a first full build in early January.</li>
+<li>The finished Blender houses started coming into Unity: U01 and H01 to H03 first, each checked from several sides.</li>
+</ul>
+</div>
+<p>Day 93 closed the Blender house work. All 86 houses passed the 9.0 quality mark. A 15-day plan was written toward a v1.0 build in early January. The houses then started their trip into Unity, beginning with the general store and the first three family houses. Each one is compared side by side with its Blender version before it counts as done.</p>
+<h3>Day 92 · Fri 18 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 9.7 h. Running total: 1441 h.</p>
+
+<div class="day-points">
+<ul>
+<li>47 house exteriors were at 9.0. Two went back to fail on pipes and eave boards that stuck out past the roof.</li>
+<li>The v1.0 merge started: one main menu with Continue, Start Game, Options and a Developer Menu that holds the Building Workshop, the World Maker, the NPC creator and the Clothing Creator.</li>
+<li>Houses are being turned into Workshop kit pieces, so new buildings can be put together from parts of the finished ones. H01 and H10 were rebuilt from the kit as the first test.</li>
+<li>A standalone Hex Maker app was built from the World Builder: a new hex is made in the app, checked against its neighbours and the coast, and comes back into the game as a file.</li>
+</ul>
+</div>
+<p>Day 92 brought the tools together. The v1.0 merge began, with one main menu and a Developer Menu that opens all the creation tools. Finished houses started to become kit pieces, so new buildings can reuse their walls, roofs and props, and two houses were rebuilt from the kit to prove it works. The World Builder also became its own Hex Maker app. On the house side, 47 exteriors were at 9.0, and two were sent back for small parts sticking out.</p>
 <h2>Week 13</h2>
+<h3>Day 91 · Thu 17 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 4.7 h. Running total: 1431 h.</p>
+
+<div class="day-points">
+<ul>
+<li>Every H (house) and R (residential block) building passed the 7.5 checklist score.</li>
+<li>About 35 interiors were dressed, each with a small story told by what is left in the rooms.</li>
+<li>The pass mark was raised to 9.0. S03 (the container home) and U02 (the police station) went first, then the S, U and H houses followed the same recipe.</li>
+<li>Brighter test lighting was added to the checks, so flaws that hide in the dark are caught too.</li>
+</ul>
+</div>
+<p>Day 91 kept going on houses. All the H and R buildings reached the 7.5 mark, and around 35 interiors were dressed so each tells a small story of who lived there. Then the bar was raised to 9.0, starting with the container home and the police station. A bright-light check was added, because a dark scene can hide pipes and boards that stick out. Unity was barely used, so most of the day's work does not show in the hours log.</p>
+<h3>Day 90 · Wed 16 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 10.2 h. Running total: 1427 h.</p>
+
+<div class="day-points">
+<ul>
+<li>The week's focus moved to houses, done in Blender with Unity closed.</li>
+<li>A new kit for the settlement (S) houses was built, and the developer wrote an 11-point checklist for every house.</li>
+<li>The developer judged the first results not good enough, so the work switched to one house at a time with the developer watching live in Blender.</li>
+<li>S01, the scrap shack, became the reference for the settlement houses: thick walls, scrap sheets as outside dressing, dark brick inside and ivy that sits flat on the wall.</li>
+<li>S01 to S10 and the first town landmarks (a diner and a pharmacy) passed at 7.5 or higher.</li>
+<li>Sea pass: wet sand only where the waves reach, a calmer sea and foam on the shore.</li>
+</ul>
+</div>
+<p>Day 90 was a houses day. Work moved into Blender, with every house checked against an 11-point list before it was shown. The first batch was not good enough, so the approach changed to one house at a time, built with the developer watching. The scrap shack S01 became the model for the rest of the settlement houses. By the end of the day the first ten settlement houses and two town landmarks had passed. The sea also got a calmer look, with wet sand only where waves actually reach.</p>
+<h3>Day 89 · Tue 15 Dec</h3>
+<p class="hours"><strong>Total hours:</strong> about 15.2 h. Running total: 1416 h.</p>
+
+<div class="day-points">
+<ul>
+<li>New Game passed the full start check from the main menu: the player lands on the Chapter 1 beach on day 1.</li>
+<li>The starting beach was moved to the south tip of the map and the starting area got a name: HEX-0. The plan is to keep improving this one area until it plays well from New Game to day 7.</li>
+<li>HEX-0 got its own soundscape, plus a short story for the nearby hamlet and a scare on the first night.</li>
+<li>A design document became the source of truth: the first chapter and days 1 to 7 come first, death reloads the last sleep, and the bow comes before any gun.</li>
+<li>Staged for install: an in-game World Builder for dressing hexes, bow-first crafting (arrows, bow, quiver), a build bar for the player's base, shelves that look stocked and hold loot, and a slimmer player build.</li>
+<li>Rules set for big world changes: they go on HEX-0 first, and long bakes run only when the developer is away.</li>
+</ul>
+</div>
+<p>Day 89 set the direction for the next stretch. The starting beach moved to the south tip and became HEX-0, the one area to polish until the first seven days are fun. It got its own sound, a small story for the hamlet nearby and a scare on the first night. A design document now settles the open questions, such as what happens on death and which weapon comes first. Several systems were staged for it on the same day: a World Builder for dressing hexes, bow crafting, a base build bar and stocked shelves. A long bake ran into the developer's evening, so heavy jobs now wait until they are away.</p>
 <h3>Day 88 · Mon 14 Dec</h3>
-<p class="hours"><strong>Total hours:</strong> about 14.8 h. Running total: 1398 h.</p>
+<p class="hours"><strong>Total hours:</strong> about 17.8 h. Running total: 1401 h.</p>
 
 <div class="day-points">
 <ul>
 <li>Cold start: the wait before the first area can be played went from 107 seconds to 51.9 seconds, and entering Play went from 51 to 17.8 seconds.</li>
-<li>Fixed on the way: save work during the loading gate, the loot bag and drops (now loaded in slices), the build palette (now loaded only when needed), and several start-up scripts.</li>
-<li>The main remaining cause of long stalls was found: loading assets on the main thread while a hex is streaming in. The rule now is to wait until the hex load has finished.</li>
+<li>Several slow steps during loading and start-up were fixed on the way.</li>
+<li>The main remaining cause of long stalls while a hex loads was found and fixed.</li>
 <li>The remaining long frames during hex loads come from the Unity editor window itself, not the game.</li>
-<li>The start gate for the survival loop now waits only on nearby work, and the start load dropped to 27.6 seconds.</li>
+<li>The start load dropped further, to 27.6 seconds.</li>
 <li>More hex border rounds went in.</li>
 </ul>
 </div>
-<p>Day 88 is a partial day, up to the early afternoon. It went on how fast the game starts. Over several rounds, the wait before the first area is playable was roughly halved, and entering Play became about three times faster. The biggest lesson was that loading assets while a hex streams in causes long stalls, so those loads now wait their turn. What is left of the long frames comes from the editor and should not show in a real build. The hex border work also kept going.</p>
+<p>Day 88 is a partial day, up to the early afternoon. It went on how fast the game starts. Over several rounds, the wait before the first area is playable was roughly halved, and entering Play became about three times faster. The main cause of long stalls while a hex loads was found and fixed. What is left of the long frames comes from the editor and should not show in a real build. The hex border work also kept going.</p>
 <h3>Day 87 · Sun 13 Dec</h3>
 <p class="hours"><strong>Total hours:</strong> about 10.2 h. Running total: 1383 h.</p>
 
@@ -1670,8 +1783,8 @@
 </div>
 <p>Day 1 was the start of the Unity project. A single world scene was created and the first scripts went in. They covered a bow, an isometric character and camera, and a stealth setup. Animators for going prone, sliding and climbing were added, along with a training dummy, a damage system and zombie spawn data. Nothing was playable yet, but fighting, an angled camera and hiding, the three ideas that define the game, were all there from the first day.</p>
 <hr />
-<h2>Status at Day 88</h2>
-<p><strong>Total hours to date:</strong> about 1398. Percent estimates were dropped at this update; the table now gives the state of each area only.</p>
+<h2>Status at Day 97</h2>
+<p><strong>Total hours to date:</strong> about 1494. Percent estimates were dropped at this update; the table now gives the state of each area only.</p>
 <table>
 <thead>
 <tr>
@@ -1765,7 +1878,7 @@
 <p><strong>AI assistants</strong>
 - Claude (Anthropic), ChatGPT (OpenAI), Gemini (Google, item icons) and Antigravity, as described at the top of this report.</p>
 <p>The building models called "Opus buildings" in this report are the studio's own Blender exports, not a store pack.</p>
-  <p class="updated">Page built 15 December 2026. Source: the studio's daily development log.</p>
+  <p class="updated">Page built 24 December 2026. Source: the studio's daily development log.</p>
 </main>
 <footer class="site-footer">
   <div class="inner">
